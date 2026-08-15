@@ -1,0 +1,50 @@
+{
+  "name": "dsh-drop-preview",
+  "version": "0.1.4",
+  "description": "DSH WebUI drag-and-drop file preview: drop files anywhere, full-page preview images and rendered Markdown (inline images resolved from dropped files or auto-searched in the session workspace), zoom/rotate images on click, persistent composer file box.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Cheyeah/dsh-drop-preview.git"
+  },
+  "homepage": "https://github.com/Cheyeah/dsh-drop-preview",
+  "bugs": {
+    "url": "https://github.com/Cheyeah/dsh-drop-preview/issues"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "file-preview",
+    "markdown",
+    "drag-and-drop",
+    "ai-agent"
+  ],
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-ui-input-trigger",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ],
+      "platform": "web"
+    }
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "LICENSE",
+    "README.md"
+  ],
+  "license": "MIT"
+}
