@@ -66,6 +66,10 @@ dsh plugin --profile web add C:\Users\Administrator\dsh-plugins\dsh-drop-preview
 **进度条动画**（读取 → 压缩 → 发送 → 等待模型识别 → 完成），识别完成后
 文本文件自动存入文件盒。Markdown 预览中的内联图片同样支持一键识别。
 
+识别采用 **完整转录 + 限流自动重试**：一次请求完整输出屏幕内容（较密集的
+截图可能需要 1-3 分钟，进度条会实时显示已用时间），遇到 429 限流会自动
+等待后重试，避免因并发请求被拒导致失败。
+
 识别失败时面板会显示错误原因，可点击「重新识别」重试。Windows 走 PowerShell +
 System.Drawing，macOS 走 screencapture，Linux 走 ImageMagick import。
 
