@@ -47,11 +47,18 @@ dsh plugin --profile web add C:\Users\Administrator\dsh-plugins\dsh-drop-preview
   - **区域截图**：桌面出现半透明遮罩，按住鼠标自由拖动框选区域（Esc 取消）；
   - **窗口截图**：弹出窗口列表（带窗口缩略图、标题和尺寸），点选后只截取该窗口。
 
-每次截图会自动复制一份存入 **文件盒**（IndexedDB，刷新页面后仍在），并同时
-作为附件加入输入框；点击文件盒卡片即可全屏预览，预览支持放大 / 缩小 / 旋转 /
-拖拽平移（滚轮也可缩放）。随消息发送后 AI 可以查看（配合识图模型可让模型
-直接描述屏幕内容）。Windows 走 PowerShell + System.Drawing，macOS 走
-screencapture，Linux 走 ImageMagick import。
+截图后流程：
+
+1. 自动复制一份存入 **文件盒**（IndexedDB，刷新页面后仍在），点击文件盒卡片
+   即可全屏预览，预览支持放大 / 缩小 / 旋转 / 拖拽平移（滚轮也可缩放）；
+2. 弹出 **截图预览 · 外挂识图** 面板：左侧显示截图（点击可放大查看），右侧
+   实时展示识别结果；
+3. 截图自动发送给 **外挂识图模型**（需要已安装 dsh-vision 并配置识图 API，
+   如 Kimi），识别出的文字内容自动插入输入框——DeepSeek 等纯文本模型即可
+   “看到”屏幕内容。
+
+识别失败时面板会显示错误原因，可点击「重新识别」重试。Windows 走 PowerShell +
+System.Drawing，macOS 走 screencapture，Linux 走 ImageMagick import。
 
 > 大图适配：存入文件盒前会在浏览器端自动压缩（最长边 ≤2560px、JPEG，取更小
 > 者），避免 IndexedDB 容量限制导致保存失败；发送给 AI 的附件始终是原图。
