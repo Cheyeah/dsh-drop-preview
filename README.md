@@ -74,6 +74,9 @@ dsh plugin --profile web add C:\Users\Administrator\dsh-plugins\dsh-drop-preview
 可在「完整转录」（内容全，1-3 分钟）与「快速摘要」（约 30 秒）之间切换；
 当前选择会记忆到本次会话。
 
+关闭按钮为图标样式；识图失败时会显示**错误类型**与排查建议，例如：
+请求超时 / API 限流或配额 / 图片模糊 / 图片过大 / 网络错误 / 配置或模型错误等。
+
 识别失败时面板会显示错误原因，可点击「重新识别」重试。Windows 走 PowerShell +
 System.Drawing，macOS 走 screencapture，Linux 走 ImageMagick import。
 
