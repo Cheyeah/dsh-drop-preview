@@ -61,6 +61,11 @@ dsh plugin --profile web add C:\Users\Administrator\dsh-plugins\dsh-drop-preview
 文件盒里的图片卡片（缩略图）悬停会出现 **识别** 按钮，点击即可对已存入的
 图片执行同样的识别流程，结果同样以文本文件存入文件盒。
 
+**图片查看器识图**：点击图片进入全屏预览（放大 / 缩小 / 旋转 / 拖拽 / 滚轮
+缩放）后，工具栏新增 **识别** 按钮（与放大缩小同排）。识别过程会显示
+**进度条动画**（读取 → 压缩 → 发送 → 等待模型识别 → 完成），识别完成后
+文本文件自动存入文件盒。Markdown 预览中的内联图片同样支持一键识别。
+
 识别失败时面板会显示错误原因，可点击「重新识别」重试。Windows 走 PowerShell +
 System.Drawing，macOS 走 screencapture，Linux 走 ImageMagick import。
 
