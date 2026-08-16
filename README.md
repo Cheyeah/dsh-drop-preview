@@ -54,8 +54,12 @@ dsh plugin --profile web add C:\Users\Administrator\dsh-plugins\dsh-drop-preview
 2. 弹出 **截图预览 · 外挂识图** 面板：左侧显示截图（点击可放大查看），右侧
    实时展示识别结果；
 3. 截图自动发送给 **外挂识图模型**（需要已安装 dsh-vision 并配置识图 API，
-   如 Kimi），识别出的文字内容自动插入输入框——DeepSeek 等纯文本模型即可
-   “看到”屏幕内容。
+   如 Kimi），识别出的文字会生成一个 **Markdown 文本文件**（文件名含“识别”
+   与时间戳，内容开头注明对应图片文件名）自动存入文件盒——DeepSeek 等纯
+   文本模型可直接读取该文本文件的内容。
+
+文件盒里的图片卡片（缩略图）悬停会出现 **识别** 按钮，点击即可对已存入的
+图片执行同样的识别流程，结果同样以文本文件存入文件盒。
 
 识别失败时面板会显示错误原因，可点击「重新识别」重试。Windows 走 PowerShell +
 System.Drawing，macOS 走 screencapture，Linux 走 ImageMagick import。
