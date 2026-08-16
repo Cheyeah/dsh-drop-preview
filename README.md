@@ -70,6 +70,10 @@ dsh plugin --profile web add C:\Users\Administrator\dsh-plugins\dsh-drop-preview
 截图可能需要 1-3 分钟，进度条会实时显示已用时间），遇到 429 限流会自动
 等待后重试，避免因并发请求被拒导致失败。
 
+支持 **识别模式切换**：点击 📷 旁边的 ▾ 菜单，或识别面板底部的模式按钮，
+可在「完整转录」（内容全，1-3 分钟）与「快速摘要」（约 30 秒）之间切换；
+当前选择会记忆到本次会话。
+
 识别失败时面板会显示错误原因，可点击「重新识别」重试。Windows 走 PowerShell +
 System.Drawing，macOS 走 screencapture，Linux 走 ImageMagick import。
 
