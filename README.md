@@ -40,10 +40,16 @@ dsh plugin --profile web add C:\Users\Administrator\dsh-plugins\dsh-drop-preview
 
 ## 桌面截图
 
-输入框左侧新增 **📷 桌面截图** 按钮：点击后立即捕获当前桌面（Windows 走
-PowerShell + System.Drawing，macOS 走 screencapture，Linux 走 ImageMagick
-import），截图自动作为附件加入输入框，随消息发送后 AI 可以查看（配合
-识图模型可让模型直接描述屏幕内容）。
+输入框左侧新增 **📷 智能截图** 按钮：
+
+- 点击 **📷**：直接全屏截图；
+- 点击 **▾** 展开菜单：
+  - **区域截图**：桌面出现半透明遮罩，按住鼠标自由拖动框选区域（Esc 取消）；
+  - **窗口截图**：弹出窗口列表，点选某个窗口后只截取该窗口。
+
+截图自动作为附件加入输入框，随消息发送后 AI 可以查看（配合识图模型可让
+模型直接描述屏幕内容）。Windows 走 PowerShell + System.Drawing，macOS 走
+screencapture，Linux 走 ImageMagick import。
 
 > 注意：截图发生在 dsh web 服务所在会话，请从你的桌面会话启动 `dsh web`，
 > 否则服务可能拿不到交互式桌面的截图句柄。
