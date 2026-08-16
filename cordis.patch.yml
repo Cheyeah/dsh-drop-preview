@@ -1,0 +1,6 @@
+# dsh-drop-preview bundle patch: inserts the plugin row into the web profile
+# roster. The host half (exports ".") registers the attachment upload API; the
+# browser half (exports "./client") adds drop preview and composer chips.
+- insert:
+    - id: dsh-drop-preview
+      name: 'dsh-drop-preview'
