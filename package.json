@@ -1,6 +1,6 @@
 {
   "name": "dsh-drop-preview",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "DSH WebUI drag-and-drop file preview: drop files anywhere, full-page preview images and rendered Markdown (inline images resolved from dropped files or auto-searched in the session workspace), zoom/rotate images on click, persistent composer file box, smart desktop screenshot (full screen / free region selection / window picking with live thumbnails, auto-saved into the file box) with preview and external vision model recognition that inserts readable text into the composer for text-only models like DeepSeek.",
   "type": "module",
   "main": "lib/index.js",
