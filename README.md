@@ -53,6 +53,10 @@ dsh plugin --profile web add C:\Users\Administrator\dsh-plugins\dsh-drop-preview
 直接描述屏幕内容）。Windows 走 PowerShell + System.Drawing，macOS 走
 screencapture，Linux 走 ImageMagick import。
 
+> 大图适配：存入文件盒前会在浏览器端自动压缩（最长边 ≤2560px、JPEG，取更小
+> 者），避免 IndexedDB 容量限制导致保存失败；发送给 AI 的附件始终是原图。
+> 插件会请求浏览器持久化存储，进一步降低配额回收风险。
+
 > 注意：截图发生在 dsh web 服务所在会话，请从你的桌面会话启动 `dsh web`，
 > 否则服务可能拿不到交互式桌面的截图句柄。
 
