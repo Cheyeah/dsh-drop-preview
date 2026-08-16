@@ -45,10 +45,12 @@ dsh plugin --profile web add C:\Users\Administrator\dsh-plugins\dsh-drop-preview
 - 点击 **📷**：直接全屏截图；
 - 点击 **▾** 展开菜单：
   - **区域截图**：桌面出现半透明遮罩，按住鼠标自由拖动框选区域（Esc 取消）；
-  - **窗口截图**：弹出窗口列表，点选某个窗口后只截取该窗口。
+  - **窗口截图**：弹出窗口列表（带窗口缩略图、标题和尺寸），点选后只截取该窗口。
 
-截图自动作为附件加入输入框，随消息发送后 AI 可以查看（配合识图模型可让
-模型直接描述屏幕内容）。Windows 走 PowerShell + System.Drawing，macOS 走
+每次截图会自动复制一份存入 **文件盒**（IndexedDB，刷新页面后仍在），并同时
+作为附件加入输入框；点击文件盒卡片即可全屏预览，预览支持放大 / 缩小 / 旋转 /
+拖拽平移（滚轮也可缩放）。随消息发送后 AI 可以查看（配合识图模型可让模型
+直接描述屏幕内容）。Windows 走 PowerShell + System.Drawing，macOS 走
 screencapture，Linux 走 ImageMagick import。
 
 > 注意：截图发生在 dsh web 服务所在会话，请从你的桌面会话启动 `dsh web`，
