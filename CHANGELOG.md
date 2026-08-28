@@ -2,6 +2,13 @@
 
 dsh-drop-preview 的完整开发历史：每个快照标签对应一次更新，按版本从新到旧排列。
 
+## 0.10.11 — `snapshot-deepseek-vision-recognition`
+
+- 新增：图像识别改为 **DeepSeek `deepseek-v4-flash-vision-exp` 直连**（新增 `POST /dsh-drop-preview/v1/recognize` 宿主路由），不再依赖外挂视觉插件（`@linenxi-ctrl/dsh-vision` 已移除）。
+- 新增：完整转录提示词内置（逐字转录图片全部可见文字——代码、报错、UI、文档、表格、日志等，不省略、不概括；描述保持结构化）。
+- 改进：识别密钥通过宿主凭据服务解析（`DEEPSEEK_API_KEY`），无需额外配置；请求走 OpenAI 兼容 chat/completions，默认 `max_tokens=4096`。
+- 移除：对外挂识图插件 `/api/vision/recognize` 的依赖。
+
 ## 0.10.10 — `snapshot-window-title-encoding`
 
 - 修复：窗口枚举强制 UTF-8 输出，中文窗口标题不再乱码。
